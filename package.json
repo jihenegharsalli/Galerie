@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "stdlib": "^0.6.0",
+    "three": "^0.177.0"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}

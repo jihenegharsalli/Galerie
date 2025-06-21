@@ -1,0 +1,8 @@
+Model Information:
+* title:	Forma geometryczna / Geometric form
+* source:	https://sketchfab.com/3d-models/forma-geometryczna-geometric-form-17d1ac3845f84fa4b6501ae455b8d055
+* author:	Marcin Kuropatwa (https://sketchfab.com/mkuropatwa)
+
+Model License:
+* license type:	SKETCHFAB Standard (https://sketchfab.com/licenses)
+* requirements:	Under basic restrictions, use worldwide, on all types of media, commercially or not, and in all types of derivative works

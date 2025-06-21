@@ -1,0 +1,8 @@
+Model Information:
+* title:	Stele - "The gate"
+* source:	https://sketchfab.com/3d-models/stele-the-gate-023e4a81826e44f0a1625e30f1d5e67d
+* author:	McTreeQz (https://sketchfab.com/McTreeQz)
+
+Model License:
+* license type:	SKETCHFAB Standard (https://sketchfab.com/licenses)
+* requirements:	Under basic restrictions, use worldwide, on all types of media, commercially or not, and in all types of derivative works
