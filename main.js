@@ -1,35 +1,3 @@
-/* import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js"; */
-/* import * as THREE from "../node_modules/three/build/three.module.js";
-import { PointerLockControls } from "https://unpkg.com/three@0.160.0/examples/jsm/controls/PointerLockControls.js"; */
-
-//import { PointerLockControls } from 'three/examples/jsm/controls/PointerLockControls.js';
-/* import {PointLockControls} from 'three-stdlib'; */
-//console.log("this is three", THREE);
-/* import * as THREE from 'three'; 
-import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js'; */
-
-
-
-/* import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
-import { PointerLockControls } from 'https://unpkg.com/three@0.160.0/examples/jsm/controls/PointerLockControls.js';
-import { GLTFLoader } from 'https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js'; */
-
-
-
-
-
-
-
-/* import * as THREE from 'https://unpkg.com/three@0.150.1/build/three.module.js';
-import { PointerLockControls } from 'https://unpkg.com/three@0.150.1/examples/jsm/controls/PointerLockControls.js';
-import { GLTFLoader } from 'https://unpkg.com/three@0.150.1/examples/jsm/loaders/GLTFLoader.js';
-import { FBXLoader } from 'https://unpkg.com/three@0.152.2/examples/jsm/loaders/FBXLoader.js'; */
-
-
-
-
-
-
 import * as THREE from 'https://unpkg.com/three@0.150.1/build/three.module.js';
 import { GLTFLoader } from 'https://unpkg.com/three@0.150.1/examples/jsm/loaders/GLTFLoader.js';
 import { FBXLoader } from 'https://unpkg.com/three@0.150.1/examples/jsm/loaders/FBXLoader.js';
@@ -57,16 +25,11 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setClearColor(0xffffff, 1);
 document.body.appendChild(renderer.domElement);
 
-/* const ambientLight = new THREE.AmbientLight(0xffffff, 1);
-/* ambientLight.position = camera.position;   *   /////   
-scene.add(ambientLight); */
+
 const envLight = new THREE.HemisphereLight(0xffffff, 0x444444, 1);
 scene.add(envLight);
 
 
-/* const sunLight = new THREE.DirectionalLight(0xffffff, 1);
-sunLight.position.y = 15;
-scene.add(sunLight); */
 
 const sunLight = new THREE.DirectionalLight(0xffffff, 2);
 sunLight.position.set(10, 20, 10);
@@ -74,15 +37,6 @@ sunLight.castShadow = true;
 scene.add(sunLight);
 
 
-
-/* const geometry = new THREE.BoxGeometry(1, 1, 1);
-const material = new THREE.MeshBasicMaterial({color: 'blue'});
-const cube = new THREE.Mesh(geometry, material);
-//cube.position.y = 0.5;
-scene.add(cube); */
-
-
-/* document.addEventListener("keydown",onkeyDown, false); */
 
 //floor
 const textureLoader = new THREE.TextureLoader();
@@ -174,45 +128,6 @@ scene.add(ceilingPlane);
 
 
 
-
-
-
-
-
-
-/* const gltfLoader = new GLTFLoader();
-let statue;
-
-gltfLoader.load(
-  './public/models/angel_sculpture/angel.gltf',
-  (gltf) => {
-    statue = gltf.scene;
-    statue.position.set(0, 0, 0); // Centre exact
-    statue.scale.set(2, 2, 2); // Ajuste l’échelle si elle est trop petite ou grande
-    scene.add(statue);
-
-    // Centrer précisément la géométrie
-    const box = new THREE.Box3().setFromObject(statue);
-    const center = box.getCenter(new THREE.Vector3());
-    statue.position.sub(center); // Recentre le modèle sur (0,0,0)
-  },
-  undefined,
-  (error) => {
-    console.error('Erreur lors du chargement de la statue :', error);
-  }
-); */
-
-
-
-
-
-
-
-
-
-
-
-
 const loader = new GLTFLoader();
 
 loader.load(
@@ -272,38 +187,6 @@ loader2.load(
 
 
 
-
-
-
-
-
-/* const fbxLoader = new FBXLoader();
-let girlMixer;
-
-fbxLoader.load(
-  './public/models/animated/girl.fbx',
-  (fbx) => {
-    fbx.scale.set(0.03, 0.03, 0.03); 
-    fbx.position.set(-15, -3, -15);   
-    fbx.rotation.y = Math.PI / 2;    
-
-    scene.add(fbx);
-
-    // Handle animation if available
-    if (fbx.animations.length > 0) {
-      girlMixer = new THREE.AnimationMixer(fbx);
-      const action = girlMixer.clipAction(fbx.animations[0]);
-      action.play();
-    }
-  },
-  undefined,
-  (error) => {
-    console.error('Error loading girl.fbx:', error);
-  }
-); */
-
-
-
 const fbxLoader = new FBXLoader();
 const mixerList = [];
 
@@ -341,16 +224,7 @@ fbxLoader.load('./public/models/animated/man.fbx', (man) => {
 
 
 //paintings 
-/* function createPainting(imageURL, width, height, position){
-    const textureLoader = new THREE.TextureLoader();
-    const paintingTexture = textureLoader.load(imageURL);
-    const paintingMaterial = new THREE.MeshBasicMaterial({map: paintingTexture});
-    const paintingGeometry = new THREE.PlaneGeometry(width, height);
-    const painting = new THREE.Mesh(paintingGeometry, paintingMaterial);
-    painting.position.set(position.x, position.y, position.z);
-    return painting;
 
-} */
 
 function createPainting(imageURL, width, height, position, title, artiste, description){
     const textureLoader = new THREE.TextureLoader();
@@ -480,40 +354,9 @@ function updateMovement(delta){
 
 
 
-/* function onkeyDown(event) {
-    let keycode = event.which;
-
-    if (keycode ===39 || keycode === 68){
-        /* camera.translateX(0.05); *
-        controls.moveRight(0.08);
-    }
-    else if (keycode === 37 || keycode === 81){
-        /* camera.translateX(-0.05); *
-        controls.moveRight(-0.08);
-    }
-    else if (keycode === 38 || keycode === 90){
-        /* camera.translateY(0.05); *
-        controls.moveForward(0.08);
-    }
-    else if (keycode == 40 || keycode == 83){
-       /*  camera.translateY(-0.05); *
-       controls.moveForward(-0.08);
-    }
-
-} */
 
 
-/* let render = function() {
-    cube.rotation.x = cube.rotation.x + 0.01;
-    cube.rotation.y = cube.rotation.y + 0.01;
 
-
-    renderer.render(scene, camera);
-
-    requestAnimationFrame(render);
-}
-
-render(); */
 
 
 
@@ -556,12 +399,6 @@ function hideCard() {
 
 
 
-/* let render = function(){
-    const delta = clock.getDelta();
-    updateMovement(delta);
-    renderer.render(scene, camera);
-    requestAnimationFrame(render);
-}; */
 
 
 
@@ -575,13 +412,6 @@ function hideCard() {
 
 
 
-/* let render = function(){
-    const delta = clock.getDelta();
-    updateMovement(delta);
-    checkProximity(); 
-    renderer.render(scene, camera);
-    requestAnimationFrame(render);
-}; */
 
 
 
@@ -591,17 +421,7 @@ function hideCard() {
 
 
 
-/* function render() {
-  const delta = clock.getDelta();
 
-  updateMovement(delta);  
-  checkProximity();       
-
-  if (girlMixer) girlMixer.update(delta); 
-
-  renderer.render(scene, camera);
-  requestAnimationFrame(render);
-} */
 
 
 
@@ -609,7 +429,7 @@ function hideCard() {
 function render() {
     const delta = clock.getDelta();
 
-    // Mettez à jour les animations
+  
     mixerList.forEach(mixer => mixer.update(delta));
 
     updateMovement(delta);
